@@ -239,3 +239,32 @@ h2 {
         align-items: flex-start;
     }
 }
+
+
+/* Contact section */
+.contact-section {
+    padding: 80px 0;
+    background: #101a2b;
+    border-top: 1px solid var(--border);
+}
+
+.contact-section h2 {
+    margin-bottom: 20px;
+}
+
+.contact-section p:not(.eyebrow) {
+    color: var(--muted);
+    max-width: 700px;
+    font-size: 1.05rem;
+}
+
+.contact-section .hero-actions {
+    margin-top: 28px;
+}
+
+/* Contact section on smaller screens */
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 55px 0;
+    }
+}
