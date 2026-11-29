@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VSFS Inspector | Gary Young</title>
+
+    <meta name="description"
+          content="Engineering case study of a read-only
+          virtual file system inspector written in C.">
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="container" aria-label="Main navigation">
+            <a class="logo" href="../index.html">
+                Gary Young
+            </a>
+
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="https://github.com/garyyoungcsc">
+                    GitHub
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Project introduction -->
+        <section class="hero container">
+            <p class="eyebrow">
+                C PROGRAMMING • LINUX • OPERATING SYSTEMS
+            </p>
+
+            <h1>Read-Only VSFS Inspector</h1>
+
+            <p class="hero-description">
+                Inspecting a virtual file system and detecting
+                inconsistencies in its on-disk structures.
+            </p>
+
+            <p>
+                This operating systems project uses C to inspect
+                a virtual disk image, explore its directory
+                structure, and check whether file system
+                metadata is consistent.
+            </p>
+        </section>
+
+        <!-- Engineering case study -->
+        <section class="projects-section">
+            <div class="container">
+
+                <article class="project-card">
+
+                    <h2>1. The Problem</h2>
+
+                    <p>
+                        File systems store information about
+                        files, directories, inodes, and data
+                        blocks. If these structures disagree,
+                        files may become inaccessible or storage
+                        space may be incorrectly allocated.
+                    </p>
+
+                    <p>
+                        The goal was to build a read-only
+                        inspector that detects corruption
+                        without modifying the original image.
+                    </p>
+
+                    <h2>2. My Implementation</h2>
+
+                    <p>
+                        I worked through the VSFS inspector
+                        implementation in C, building and
+                        testing the functionality in stages.
+                        The main features include:
+                    </p>
+
+                    <ul>
+                        <li>Superblock validation</li>
+                        <li>Recursive directory traversal</li>
+                        <li>Direct and indirect block inspection</li>
+                        <li>Inode bitmap consistency checks</li>
+                        <li>Duplicate and unmarked block detection</li>
+                        <li>Orphan inode detection</li>
+                        <li>Link count validation</li>
+                        <li>Leaked block detection</li>
+                    </ul>
+
+                    <h2>3. Architecture and Design</h2>
+
+                    <p>
+                        The program begins by reading and
+                        validating the superblock. It then
+                        loads the allocation bitmaps and inode
+                        table into memory.
+                    </p>
+
+                    <p>
+                        A recursive directory traversal
+                        discovers files and counts references
+                        to each inode. After traversal, a
+                        separate consistency-checking pass
+                        examines allocated inodes and their
+                        block pointers.
+                    </p>
+
+                    <p>
+                        This separation matters because
+                        multiple hard links may reference
+                        the same inode. Checking block
+                        ownership once per inode avoids
+                        falsely identifying shared file
+                        data as duplicated storage.
+                    </p>
+
+                    <h2>4. Debugging and Edge Cases</h2>
+
+                    <p>
+                        An important edge case involved
+                        files with multiple hard links.
+                        Two directory entries can refer
+                        to the same inode and its data
+                        blocks without indicating
+                        corruption.
+                    </p>
+
+                    <p>
+                        The inspection design counts
+                        directory references separately
+                        from block ownership, avoiding
+                        incorrect duplicate-block reports.
+                    </p>
+
+                    <p>
+                        Another validation improvement
+                        was detecting disk images that
+                        were smaller than the required
+                        file system size.
+                    </p>
+
+                    <h2>5. Testing and Verification</h2>
+
+                    <p>
+                        I compiled and tested the
+                        inspector using Ubuntu Linux.
+                        The provided disk images
+                        included both a clean file
+                        system and intentionally
+                        corrupted examples.
+                    </p>
+
+                    <p>
+                        The program correctly reported
+                        corruption involving duplicate
+                        blocks, missing allocation bits,
+                        leaked blocks, directory entries,
+                        and orphaned inodes.
+                    </p>
+
+                    <p>
+                        I also ran Valgrind on the
+                        clean image. Its report showed
+                        zero memory errors and
+                        no remaining heap allocations.
+                    </p>
+
+                    <h3>Example Test Output</h3>
+
+                    <pre style="overflow-x:auto;
+                                padding:18px;
+                                background:#0b1120;
+                                border:1px solid #304057;
+                                border-radius:10px"><code>ERROR leaked_block block=25
+STATUS corrupt errors=1</code></pre>
+
+                    <p>
+                        This output means the allocation
+                        bitmap marked block 25 as used,
+                        but no allocated inode referenced it.
+                    </p>
+
+                    <h2>6. What I Learned</h2>
+
+                    <p>
+                        This project improved my understanding
+                        of how file systems organize data
+                        and maintain consistency between
+                        directory entries, inodes, and
+                        physical storage blocks.
+                    </p>
+
+                    <p>
+                        It also reinforced the importance
+                        of separating different kinds of
+                        references, validating untrusted
+                        disk data, and testing corrupted
+                        inputs rather than only successful
+                        cases.
+                    </p>
+
+                    <h2>7. Future Improvements</h2>
+
+                    <p>
+                        A possible improvement would be
+                        more detailed diagnostic reporting,
+                        including a summary of corruption
+                        categories and the locations of
+                        affected file system structures.
+                    </p>
+
+                    <h2>8. Project Attribution</h2>
+
+                    <p>
+                        This project was completed as part
+                        of CSC 139 Operating Systems at
+                        California State University,
+                        Sacramento.
+                    </p>
+
+                    <p>
+                        The course provided the VSFS format,
+                        project specifications, starter
+                        scaffolding, and test images.
+                        My implementation work focused on
+                        completing the inspector logic,
+                        validating structures, and testing
+                        the results.
+                    </p>
+
+                    <p>
+                        The project's source repository and
+                        detailed build instructions will
+                        be linked here after the repository
+                        is published.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button secondary"
+                           href="../index.html">
+                            Back to Portfolio
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Gary Young</p>
+            <a href="../index.html">Home</a>
+        </div>
+    </footer>
+
+</body>
+</html>
