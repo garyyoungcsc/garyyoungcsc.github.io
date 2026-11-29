@@ -1,164 +1,143 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Gary Young | Engineering Portfolio</title>
-
-    <meta name="description"
-          content="Gary Young's computer science and software engineering portfolio.">
-
+    <meta name="theme-color" content="#0a1424">
+    <meta name="description" content="Gary Young is a computer science graduate interested in software engineering, data analysis, and cybersecurity. Explore his C and Linux engineering projects.">
+    <title>Gary Young | Software, Data & Security</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Website navigation -->
     <header class="site-header">
         <nav class="container" aria-label="Main navigation">
-            <a class="logo" href="index.html">Gary Young</a>
-		<div class="nav-links">
-    			<a href="#about">About</a>
-    			<a href="#projects">Projects</a>
-    			<a href="#contact">Contact</a>
-    			<a href="https://github.com/garyyoungcsc">GitHub</a>
-		</div>
+            <a class="logo" href="index.html">Gary <span>Young</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <a href="https://github.com/garyyoungcsc" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
         </nav>
     </header>
 
-
-
-
-    <main>
-
-        <!-- Introduction -->
-        <section class="hero container" id="about">
-            <p class="eyebrow">COMPUTER SCIENCE • SOFTWARE ENGINEERING</p>
-
-            <h1>Hi, I'm Gary Young.</h1>
-
-            <p class="hero-description">
-                I'm a computer science graduate interested in
-                software development, operating systems, and
-                solving technical problems through programming.
-            </p>
-
-            <p>
-                I work with C, Python, and Linux, and I enjoy
-                understanding how software interacts with
-                memory, processes, and file systems.
-            </p>
-
-            <div class="hero-actions">
-                <a class="button primary" href="#projects">
-                    View My Projects
-                </a>
-
-                <a class="button secondary"
-                   href="https://github.com/garyyoungcsc">
-                    Visit My GitHub
-                </a>
+    <main id="main">
+        <!-- The illustration is a decorative SVG; real text remains HTML for accessibility. -->
+        <section class="hero hero-backdrop" id="about" aria-labelledby="hero-title">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow">SOFTWARE DEVELOPMENT &bull; DATA ANALYSIS &bull; CYBERSECURITY</p>
+                    <h1 id="hero-title">Hi, I'm Gary Young.
+                        <span class="hero-heading-sub">Curious about systems, data, and security.</span>
+                    </h1>
+                    <p class="hero-description">
+                        I'm a computer science graduate with hands-on experience in C, Python,
+                        Linux, and technical problem-solving. I'm interested in opportunities
+                        across software engineering, data analysis, and cybersecurity.
+                    </p>
+                    <p class="hero-support">
+                        I enjoy understanding how systems work, investigating inconsistencies,
+                        and using careful testing to make technical results more trustworthy.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button primary" href="#projects">Explore My Work</a>
+                        <a class="button secondary" href="https://github.com/garyyoungcsc" target="_blank" rel="noopener noreferrer">GitHub Projects</a>
+                    </div>
+                    <div class="focus-tags" aria-label="Career interests">
+                        <span>Systems programming</span>
+                        <span>Data analysis</span>
+                        <span>Security fundamentals</span>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Featured projects -->
-        <section class="projects-section" id="projects">
+        <section class="projects-section" id="projects" aria-labelledby="projects-title">
             <div class="container">
-                <p class="eyebrow">FEATURED WORK</p>
-                <h2>Engineering Projects</h2>
-
+                <p class="eyebrow">FEATURED ENGINEERING WORK</p>
+                <h2 id="projects-title">Projects with real technical depth</h2>
+                <p class="section-intro">
+                    I focus on explaining the problem, the design decisions, and how I verified the result.
+                </p>
                 <article class="project-card">
-                    <p class="project-category">
-                        C Programming • Linux • Operating Systems
-                    </p>
-
+                    <div class="project-card-top">
+                        <span class="project-kicker">C &bull; Linux &bull; Operating Systems</span>
+                        <span class="project-type">Featured case study</span>
+                    </div>
                     <h3>Read-Only VSFS File System Inspector</h3>
-
                     <p>
-                        A C program that examines a virtual file
-                        system disk image, displays directory
-                        entries, and checks for file-system
-                        inconsistencies.
+                        A C program that inspects a virtual disk image, traverses directories,
+                        and cross-checks inodes, link counts, and block allocation metadata
+                        without changing the original image.
                     </p>
-
                     <p>
-                        The inspector detects invalid block
-                        pointers, duplicate blocks, orphaned
-                        inodes, incorrect link counts, and other
-                        corruption conditions.
+                        One key design decision was to count directory references separately
+                        from block ownership, avoiding false duplicate-block reports for hard links.
                     </p>
-
-                    <a class="project-link"
-                       href="projects/vsfs-inspector.html">
-                        Read Project Case Study →
-                    </a>
+                    <div class="project-evidence" aria-label="Project verification highlights">
+                        <span><strong>8</strong> supplied disk images</span>
+                        <span><strong>0</strong> Valgrind errors on the clean-image test</span>
+                    </div>
+                    <div class="project-actions">
+                        <a class="button primary" href="projects/vsfs-inspector.html">Read the Case Study</a>
+                        <a class="text-link" href="https://github.com/garyyoungcsc/vsfs-filesystem-inspector" target="_blank" rel="noopener noreferrer">View C Source on GitHub &#8599;</a>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <!-- Skills -->
-        <section class="skills-section container">
-            <p class="eyebrow">TECHNICAL INTERESTS</p>
-            <h2>Skills & Technologies</h2>
-
-            <div class="skill-tags">
-                <span>C</span>
-                <span>Python</span>
-                <span>Linux</span>
-                <span>Git & GitHub</span>
-                <span>Operating Systems</span>
-                <span>Debugging & Testing</span>
+        <section class="skills-section container" id="skills" aria-labelledby="skills-title">
+            <p class="eyebrow">SKILLS &amp; DIRECTION</p>
+            <h2 id="skills-title">Building on a technical foundation</h2>
+            <p class="section-intro">
+                My project work is rooted in systems programming and practical debugging.
+                I'm continuing to grow toward data-focused and security-focused roles.
+            </p>
+            <div class="skill-groups">
+                <div class="skill-group">
+                    <h3>Tools &amp; concepts I've worked with</h3>
+                    <div class="skill-tags">
+                        <span>C</span><span>Python</span><span>Linux / Ubuntu</span>
+                        <span>Git &amp; GitHub</span><span>Operating Systems</span>
+                        <span>Debugging &amp; Testing</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Areas I'm developing</h3>
+                    <div class="skill-tags learning">
+                        <span>SQL</span><span>Data Visualization</span>
+                        <span>Data Analysis</span><span>Cybersecurity Fundamentals</span>
+                    </div>
+                    <p class="skill-note">These are learning interests, not claims of professional specialization.</p>
+                </div>
             </div>
         </section>
 
-    
-    <!-- Contact section -->
-<section class="contact-section" id="contact">
-    <div class="container">
-
-        <p class="eyebrow">GET IN TOUCH</p>
-
-        <h2>Let's Connect</h2>
-
-        <p>
-            I'm interested in software development,
-            operating systems, and opportunities to
-            apply my technical skills.
-
-            Feel free to connect with me on LinkedIn
-            or explore my programming projects on GitHub.
-        </p>
-
-        <div class="hero-actions">
-		<a class="button primary"
-		   href="https://www.linkedin.com/in/gary-young-a3921128b/"
-		   target="_blank"
-		   rel="noopener noreferrer">
-		    Connect on LinkedIn
-		</a>
-            <a class="button secondary"
-               href="https://github.com/garyyoungcsc">
-                View My GitHub
-            </a>
-        </div>
-
-    </div>
-</section>
-
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <p class="eyebrow">GET IN TOUCH</p>
+                <h2 id="contact-title">Let's Connect</h2>
+                <p>
+                    I'm open to conversations about software development, data analysis,
+                    cybersecurity, and opportunities to grow as an engineer.
+                    You can find my work on GitHub or connect with me on LinkedIn.
+                </p>
+                <div class="hero-actions">
+                    <a class="button primary" href="https://www.linkedin.com/in/gary-young-a3921128b/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                    <a class="button secondary" href="https://github.com/garyyoungcsc" target="_blank" rel="noopener noreferrer">View My GitHub</a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
-            <p>© 2026 Gary Young</p>
-
-            <a href="https://github.com/garyyoungcsc">
-                GitHub Profile
-            </a>
+            <p>&copy; 2026 Gary Young</p>
+            <a href="https://github.com/garyyoungcsc" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
         </div>
     </footer>
-
 </body>
 </html>
