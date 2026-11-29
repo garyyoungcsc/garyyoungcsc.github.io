@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img" aria-label="Abstract data visualization and network diagram">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081426"/><stop offset="1" stop-color="#12293d"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#1dbeb4" stop-opacity=".20"/><stop offset="1" stop-color="#1dbeb4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="signal" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3e81ad"/><stop offset=".55" stop-color="#61d4d0"/><stop offset="1" stop-color="#75a8e9"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#75a9bb" stroke-width="1" stroke-opacity=".12"/></pattern>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#86d4d0" opacity=".22"/></pattern>
+</defs>
+<rect width="1600" height="850" fill="url(#base)"/>
+<rect width="1600" height="850" fill="url(#grid)"/>
+<rect x="570" y="0" width="1030" height="850" fill="url(#dots)" opacity=".4"/>
+<ellipse cx="1230" cy="370" rx="670" ry="500" fill="url(#glow)"/>
+<!-- Connected security / networking traces -->
+<g fill="none" stroke="#66c7c8" stroke-width="1.6" opacity=".28">
+  <path d="M720 170L880 132L1050 205L1214 130L1454 224"/>
+  <path d="M665 390L820 318L1030 384L1242 326L1500 410"/>
+  <path d="M730 625L910 548L1100 630L1280 557L1510 653"/>
+  <path d="M880 132L820 318L910 548M1050 205L1030 384L1100 630M1214 130L1242 326L1280 557M1454 224L1500 410L1510 653"/>
+</g>
+<g fill="#7ae7dd" opacity=".65">
+  <circle cx="720" cy="170" r="4"/><circle cx="880" cy="132" r="5"/><circle cx="1050" cy="205" r="4"/><circle cx="1214" cy="130" r="5"/><circle cx="1454" cy="224" r="4"/>
+  <circle cx="665" cy="390" r="4"/><circle cx="820" cy="318" r="5"/><circle cx="1030" cy="384" r="4"/><circle cx="1242" cy="326" r="5"/><circle cx="1500" cy="410" r="4"/>
+  <circle cx="730" cy="625" r="4"/><circle cx="910" cy="548" r="4"/><circle cx="1100" cy="630" r="5"/><circle cx="1280" cy="557" r="4"/><circle cx="1510" cy="653" r="5"/>
+</g>
+<!-- Subtle dashboard interface -->
+<g transform="translate(932 184)" opacity=".79">
+  <rect width="498" height="362" rx="22" fill="#0b1b2a" fill-opacity=".83" stroke="#69cfd1" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M0 61H498" stroke="#7cc5d2" stroke-opacity=".22"/>
+  <circle cx="35" cy="31" r="5" fill="#69d8cf" opacity=".82"/><circle cx="55" cy="31" r="5" fill="#5593bb" opacity=".65"/><circle cx="75" cy="31" r="5" fill="#5593bb" opacity=".45"/>
+  <rect x="29" y="92" width="266" height="229" rx="13" fill="#102b3d" fill-opacity=".9" stroke="#6cced1" stroke-opacity=".17"/>
+  <path d="M55 285H270M55 242H270M55 199H270M55 156H270" stroke="#80bad2" opacity=".15"/>
+  <path d="M55 267L90 233L126 240L164 177L200 199L235 137L270 151" fill="none" stroke="url(#signal)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M55 267L90 233L126 240L164 177L200 199L235 137L270 151L270 290L55 290Z" fill="#4dc7c7" opacity=".07"/>
+  <g fill="#8de6e0"><circle cx="90" cy="233" r="4"/><circle cx="164" cy="177" r="4"/><circle cx="235" cy="137" r="4"/></g>
+  <rect x="312" y="92" width="157" height="104" rx="13" fill="#102b3d" stroke="#6cced1" stroke-opacity=".15"/>
+  <g fill="#61c9c8"><rect x="330" y="154" width="16" height="25" rx="3"/><rect x="356" y="134" width="16" height="45" rx="3"/><rect x="382" y="145" width="16" height="34" rx="3"/><rect x="408" y="114" width="16" height="65" rx="3"/><rect x="434" y="126" width="16" height="53" rx="3"/></g>
+  <rect x="312" y="211" width="157" height="110" rx="13" fill="#102b3d" stroke="#6cced1" stroke-opacity=".15"/>
+  <!-- shield icon, simple line geometry -->
+  <path d="M389 230L420 241V267C420 290 405 304 389 312C373 304 358 290 358 267V241Z" fill="#3d9eae" fill-opacity=".13" stroke="#81dbd8" stroke-width="2"/>
+  <path d="M377 268L387 277L403 258" fill="none" stroke="#98e9dc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- Fine circuit traces in background -->
+<g fill="none" stroke="#76d1d0" stroke-opacity=".16" stroke-width="2">
+  <path d="M1020 90V42H1180L1220 5"/><path d="M1350 610V700H1475L1540 763"/><path d="M830 720H990L1050 775H1400"/>
+</g>
+</svg>
